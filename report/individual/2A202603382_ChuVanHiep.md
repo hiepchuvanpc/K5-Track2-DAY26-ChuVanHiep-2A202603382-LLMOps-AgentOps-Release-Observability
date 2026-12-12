@@ -93,7 +93,7 @@
 - **Release `paused` (judge-timeout) và `promoted`:**
   - **PAUSED:** `release_id = rel-c51a3f4b8f` (`--judge-timeout 0.3`, `judge_coverage = 85.0% < 90%` → `INCONCLUSIVE`, production giữ nguyên `v1`). Evidence: `submission/reports/rel-c51a3f4b8f-{baseline,candidate,gate}.json`.
   - **PROMOTED:** `release_id = rel-496a388d42` (`PASS` đủ 5/5 check → `promoted`, production chuyển sang `v2`). Evidence: `submission/reports/rel-496a388d42-{baseline,candidate,gate}.json`.
-- **Link PR có check `eval-gate` xanh:** *(Bổ sung link PR + ảnh chụp sau khi push nhánh `v2.yaml` lên GitHub)*
+- **Link PR có check `eval-gate` xanh:** https://github.com/hiepchuvanpc/K5-Track2-DAY26-ChuVanHiep-2A202603382-LLMOps-AgentOps-Release-Observability/pull/3 (`eval-gate / gate` Successful in 8s — ảnh: [cp4_pr_v2_green.png](../../submission/evidence/cp4_pr_v2_green.png))
 - **So sánh trace v1 và v2 trên cùng một ticket (`T002` — đơn `LX887507` ghi sai số nhà):**
   - **v1** (`version = v1-417e8368`, `trace_id = e53d8e31a8b803ff79a10147ccbbe9d6`, ảnh: [cp4_v1_T002.png](../../submission/evidence/cp4_v1_T002.png)): trả `priority: "P3"` (**sai**), `latency = 1007.6 ms`, `cost = $0.0000645`.
   - **v2** (`version = cand-00d04e64`, `trace_id = 4936e73765d909396ecabae4df575c4e`, ảnh: [cp4_v2_T002.png](../../submission/evidence/cp4_v2_T002.png)): trả `priority: "P2"` (**đúng cả 3 trường** `category/priority/escalate`), `latency = 1069.6 ms`, `cost = $0.00008775`.
@@ -127,7 +127,7 @@
   - Nhanh hơn rollback code vì chỉ **dời con trỏ nhãn `production` từ `v3` về `v2`** (version bất biến đã có sẵn trong registry), không cần build lại image, chạy lại CI/CD hay redeploy hạ tầng.
 - **Phòng ngừa:**
   - Bật branch protection bắt buộc `eval-gate` xanh trên GitHub mới được merge; giới hạn quyền thay đổi trường `model` (hoặc đặt cảnh báo budget alert theo giờ trên Langfuse); áp dụng canary rollout (5% → 25% → 50%) với auto-abort khi p95 hoặc cost vượt ngưỡng.
-- **Link PR có check `eval-gate` đỏ:** *(Bổ sung link PR + ảnh chụp sau khi push nhánh `v3-hotfix.yaml` lên GitHub)*
+- **Link PR có check `eval-gate` đỏ:** https://github.com/hiepchuvanpc/K5-Track2-DAY26-ChuVanHiep-2A202603382-LLMOps-AgentOps-Release-Observability/pull/4 (`eval-gate / gate` Failing after 8s, không merge — ảnh: [cp5_pr_v3_red.png](../../submission/evidence/cp5_pr_v3_red.png))
 
 ## 7. Bonus
 
