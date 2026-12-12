@@ -9,10 +9,28 @@
       "commit_message": "v1 baseline production",
       "created_at": "2026-12-12T08:16:50+00:00",
       "langfuse_version": 1
+    },
+    {
+      "version": 2,
+      "digest": "sha256:00d04e644b7085c0",
+      "bundle_path": "release/bundles/v2.yaml",
+      "model": "logix-mini",
+      "commit_message": "v2 add explicit priority and escalate rules with few-shot example and lower temperature",
+      "created_at": "2026-12-12T08:46:41+00:00",
+      "langfuse_version": 2
+    },
+    {
+      "version": 3,
+      "digest": "sha256:dd5a845adb1652e7",
+      "bundle_path": "release/bundles/v3-hotfix.yaml",
+      "model": "logix-pro",
+      "commit_message": "Nâng model để tăng chất lượng phân loại",
+      "created_at": "2026-12-12T08:48:49+00:00",
+      "langfuse_version": 3
     }
   ],
   "labels": {
-    "production": 1
+    "production": 2
   },
   "label_history": [
     {
@@ -21,6 +39,27 @@
       "to": 1,
       "at": "2026-12-12T08:16:50+00:00",
       "reason": "bootstrap"
+    },
+    {
+      "label": "production",
+      "from": 1,
+      "to": 2,
+      "at": "2026-12-12T08:47:25+00:00",
+      "reason": "release rel-496a388d42: PASS"
+    },
+    {
+      "label": "production",
+      "from": 2,
+      "to": 3,
+      "at": "2026-12-12T08:49:33+00:00",
+      "reason": "override emergency-promotion-v1: Sales yeu cau phat hanh khan cap hotfix trong dem (INC-2026-001)"
+    },
+    {
+      "label": "production",
+      "from": 3,
+      "to": 2,
+      "at": "2026-12-12T08:50:39+00:00",
+      "reason": "rollback: Cost tang 16.7x va p95 latency tang 1.75x sau override v3-hotfix (INC-2026-001)"
     }
   ]
 }
